@@ -1,0 +1,6 @@
+{
+  "name": "Luqayma",
+  "description": "An interactive 3D luxury confectionery storefront for artisanal stuffed luqaimat in four signature flavors with a custom gift box builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

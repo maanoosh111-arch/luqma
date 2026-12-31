@@ -1,0 +1,1568 @@
+@import "tailwindcss";
+
+@property --bg-center {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fff2f6;
+}
+
+@property --bg-mid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffabca;
+}
+
+@property --bg-edge {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ee7ca8;
+}
+
+@layer base {
+  :root {
+    --paper: #ffabca;
+    --ink: #51102e;
+    --glow: #ffdae6;
+    --bg-center: #fff2f6;
+    --bg-mid: var(--paper);
+    --bg-edge: #ee7ca8;
+    --line: color-mix(in srgb, var(--ink) 18%, transparent);
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    background-color: var(--paper);
+    transition: background-color 1.8s cubic-bezier(0.22, 1, 0.36, 1), color 1.2s ease;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .luq-bg-stage {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .luq-bg-layer {
+    position: absolute;
+    inset: 0;
+    will-change: clip-path;
+  }
+
+  .luq-bg-wave {
+    animation: luq-bg-expand 2.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  body::before {
+    background:
+      radial-gradient(ellipse 46% 62% at 69% 46%, color-mix(in srgb, var(--glow) 85%, transparent), transparent 72%),
+      radial-gradient(ellipse 64% 58% at 50% 50%, #ffffff26, transparent 70%);
+    transition: background 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body::after {
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23g)' opacity='.9' d='M0 0h165v165H0z'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-body {
+  font-family: var(--font-body);
+}
+
+/* Shell layout */
+.luq-page {
+  width: min(88%, 1440px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* Header */
+.luq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(20px, 3vh, 42px) 0;
+  position: relative;
+  z-index: 10;
+}
+
+.luq-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.8vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transform: rotate(-2.5deg);
+  transition: transform 0.22s ease;
+}
+
+.luq-brand:hover {
+  transform: rotate(-2.5deg) translateY(-1px);
+}
+
+.luq-brand svg {
+  width: 1.05em;
+  height: 1.05em;
+  transform: rotate(-6deg);
+}
+
+.luq-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3.2vw, 52px);
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.02vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+.luq-nav a {
+  position: relative;
+  padding: 6px 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.luq-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: width 0.22s ease;
+}
+
+.luq-nav a:hover::after,
+.luq-nav a.current::after {
+  width: 100%;
+}
+
+.luq-nav a.current {
+  font-weight: 600;
+}
+
+.luq-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 10px 9px 18px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 #ffffff24, 0 5px 14px color-mix(in srgb, var(--ink) 16%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.luq-cart:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 #ffffff24, 0 9px 22px color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+.luq-cart-count {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+}
+
+.luq-mobile-btn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.luq-mobile-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Main Product Hero Grid */
+.luq-main {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  grid-template-columns: 42% 56%;
+  column-gap: 2%;
+  grid-template-rows: 64fr 36fr;
+  position: relative;
+  padding: 0.5vh 0;
+}
+
+.luq-copy {
+  align-self: end;
+  position: relative;
+  z-index: 2;
+}
+
+.luq-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.luq-eyebrow-rule {
+  display: inline-block;
+  width: 38px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+.luq-eyebrow-num {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  font-size: 0.9em;
+}
+
+.luq-title-mask {
+  overflow: hidden;
+  padding: 0.06em 0.14em 0.16em 0;
+  margin: 0.05em 0 0.06em;
+}
+
+.luq-title {
+  font-family: var(--font-display);
+  font-size: clamp(70px, 8.9vw, 146px);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  margin: 0;
+  transform-origin: left bottom;
+  text-wrap: balance;
+  will-change: transform, opacity;
+  animation: luq-title-rise 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
+  -webkit-text-stroke: 0.014em currentColor;
+}
+
+.luq-desc {
+  max-width: 28em;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.15vw, 18.5px);
+  line-height: 1.75;
+  font-weight: 400;
+  margin: 0;
+}
+
+.luq-desc-anim {
+  animation: luq-desc-rise 0.65s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.luq-ingredients {
+  max-width: 30em;
+  margin-top: 14px;
+}
+
+.luq-ingredients summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  border-bottom: 1.25px solid currentColor;
+  padding-bottom: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.luq-ingredients summary::-webkit-details-marker {
+  display: none;
+}
+
+.luq-ingredients summary svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+
+.luq-ingredients[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.luq-ingredients-panel {
+  border-left: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  padding: 2px 0 2px 14px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.luq-ingredients-panel small {
+  opacity: 0.72;
+  font-style: italic;
+}
+
+/* Gallery / 3D Stage */
+.luq-gallery {
+  grid-area: 1 / 2 / 3 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  align-self: center;
+  position: relative;
+  padding-bottom: calc(38px + 2vh);
+}
+
+.luq-scene {
+  position: relative;
+  width: min(104%, max(68svh, 40vw), 780px);
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  cursor: grab;
+  isolation: isolate;
+}
+
+.luq-scene:active {
+  cursor: grabbing;
+}
+
+.luq-scene.live {
+  touch-action: none;
+}
+
+.luq-scene::before {
+  content: '';
+  position: absolute;
+  inset: -8% -10%;
+  pointer-events: none;
+  z-index: -2;
+  background: radial-gradient(ellipse closest-side at 49% 47%, #fff8e590, #fff5e945 58%, transparent);
+}
+
+.luq-scene:focus-visible {
+  border-radius: 50%;
+  outline: 2px dashed color-mix(in srgb, var(--ink) 65%, transparent);
+  outline-offset: 4px;
+}
+
+.luq-picture {
+  position: absolute;
+  inset: -7%;
+  pointer-events: none;
+}
+
+.luq-picture.floating {
+  animation: luq-float 6s ease-in-out infinite;
+}
+
+.luq-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  filter: drop-shadow(6px 12px 10px #25103614);
+}
+
+.luq-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(4px 9px 10px color-mix(in srgb, var(--ink) 9%, transparent));
+}
+
+.luq-shadow {
+  position: absolute;
+  left: 13%;
+  bottom: -1.5%;
+  width: 74%;
+  height: 11%;
+  background: radial-gradient(ellipse closest-side, var(--ink), transparent);
+  opacity: 0.22;
+  filter: blur(7px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.luq-shadow::after {
+  content: '';
+  position: absolute;
+  inset: 32% 21%;
+  background: var(--ink);
+  opacity: 0.45;
+  border-radius: 50%;
+}
+
+.luq-sparkle {
+  position: absolute;
+  pointer-events: none;
+  aspect-ratio: 1;
+  background: var(--ink);
+  clip-path: polygon(
+    50% 0, 55% 26%, 61% 38%, 74% 45%, 100% 50%, 74% 55%, 61% 62%, 55% 74%,
+    50% 100%, 45% 74%, 39% 62%, 26% 55%, 0 50%, 26% 45%, 39% 38%, 45% 26%
+  );
+}
+
+.luq-s1 { top: 15%; left: 16%; width: 5%; transform: rotate(10deg); }
+.luq-s2 { top: 11%; left: 22%; width: 2.8%; background: #fff; }
+.luq-s3 { bottom: 13%; right: 16%; width: 4.4%; background: #fff; transform: rotate(12deg); }
+
+.luq-scene.reverse .luq-s1 { left: 76%; top: 16%; }
+.luq-scene.reverse .luq-s2 { left: 81%; top: 12%; }
+.luq-scene.reverse .luq-s3 { right: 76%; bottom: 14%; }
+
+.luq-splash {
+  position: absolute;
+  top: 7%;
+  right: 8%;
+  width: 8%;
+  height: auto;
+  color: #fff;
+  opacity: 0.88;
+  pointer-events: none;
+  transform: rotate(6deg);
+}
+
+.luq-scene.reverse .luq-splash {
+  left: 8%;
+  right: auto;
+  transform: scaleX(-1) rotate(6deg);
+}
+
+/* Viewer controls bar */
+.luq-viewer-tools {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.luq-viewer-tools button {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #ffffff30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 #ffffff65;
+  transition: background-color 0.18s, color 0.18s, transform 0.18s;
+}
+
+.luq-viewer-tools button:hover,
+.luq-viewer-tools button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.luq-viewer-tools button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.luq-viewer-tools span {
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+/* Purchase Config Row */
+.luq-config {
+  align-self: start;
+  position: relative;
+  z-index: 2;
+}
+
+.luq-order {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(22px, 3.2vh, 46px);
+  height: clamp(54px, 4.4vw, 68px);
+}
+
+.luq-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-around;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 78%, transparent);
+  border-radius: 999px;
+  height: 100%;
+  padding: 0 6px;
+  gap: 4px;
+}
+
+.luq-counter button {
+  width: clamp(32px, 2.8vw, 44px);
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease;
+}
+
+.luq-counter button:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.luq-counter output {
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+  font-weight: 600;
+  min-width: 2.2ch;
+  text-align: center;
+}
+
+.luq-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  height: 100%;
+  padding: 0 clamp(20px, 2vw, 30px);
+  font-family: var(--font-body);
+  font-size: clamp(14.5px, 1.08vw, 17px);
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 #ffffff24, 0 5px 15px color-mix(in srgb, var(--ink) 16%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.luq-buy:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 #ffffff24, 0 10px 24px color-mix(in srgb, var(--ink) 26%, transparent);
+}
+
+.luq-buy:active {
+  transform: scale(0.98);
+}
+
+.luq-buy-price {
+  border-left: 1px solid #ffffff50;
+  margin-left: 6px;
+  padding-left: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.luq-added {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+  margin-top: 16px;
+  animation: luq-enter 0.28s ease-out;
+}
+
+.luq-added-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.luq-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 1px;
+  white-space: nowrap;
+  transition: opacity 0.18s;
+}
+
+.luq-textlink:hover {
+  opacity: 0.75;
+}
+
+/* Primary action pill button */
+.luq-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  padding: 15px 28px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  width: fit-content;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 #ffffff22, 0 6px 16px color-mix(in srgb, var(--ink) 16%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.luq-action:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 #ffffff22, 0 10px 24px color-mix(in srgb, var(--ink) 26%, transparent);
+}
+
+/* Footer Flavor Selector */
+.luq-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.5vw, 38px);
+  padding: 1.4vh 0 3.6vh;
+  z-index: 2;
+}
+
+.luq-flavors {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 42px);
+}
+
+.luq-flavor-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  min-width: 72px;
+  font-family: var(--font-body);
+  font-size: clamp(12.5px, 0.96vw, 15px);
+  font-weight: 500;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.luq-flavor-btn img {
+  width: clamp(64px, 5.2vw, 94px);
+  height: clamp(64px, 5.2vw, 94px);
+  object-fit: contain;
+  filter: drop-shadow(1px 5px 4px #4b17342e);
+  transform: scale(0.9);
+  transition: transform 0.28s cubic-bezier(0.2, 0.85, 0.3, 1.15);
+}
+
+.luq-flavor-btn:hover img {
+  transform: translateY(-6px) scale(1.06);
+}
+
+.luq-flavor-btn[aria-pressed='true'] {
+  font-weight: 700;
+}
+
+.luq-flavor-btn[aria-pressed='true'] img {
+  transform: translateY(-5px) scale(1.1) rotate(-5deg);
+}
+
+.luq-flavor-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  width: 0;
+  height: 4px;
+  transform: rotate(-3deg);
+  border-radius: 999px;
+  background: currentColor;
+  transition: width 0.22s ease;
+}
+
+.luq-flavor-btn[aria-pressed='true']::after {
+  width: 58%;
+}
+
+.luq-arrow-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 65%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: background-color 0.2s, color 0.2s, transform 0.18s;
+}
+
+.luq-arrow-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* Sub-page Routes */
+.luq-route {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 2vh 0 6vh;
+  animation: luq-enter 0.34s ease-out;
+  outline: none;
+}
+
+.luq-spread {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 43% 51%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6%;
+}
+
+.luq-spread h2 {
+  font-family: var(--font-display);
+  font-size: clamp(50px, 5.4vw, 88px);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 10px 0 20px;
+  text-wrap: balance;
+}
+
+.luq-intro p {
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.85;
+  max-width: 34em;
+  margin: 12px 0;
+}
+
+.luq-intro > .luq-action {
+  margin-top: 26px;
+}
+
+/* Story Stacked Card Deck */
+.luq-stack {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 70svh;
+  width: 100%;
+  margin: auto;
+  isolation: isolate;
+}
+
+.luq-stack a {
+  display: block;
+  width: 56%;
+  position: absolute;
+  top: calc(0% + var(--k) * 13%);
+  left: calc(10% + var(--k) * 4%);
+  transform: rotate(calc(-10deg + var(--k) * 7deg));
+  transition: transform 0.3s cubic-bezier(0.2, 0.85, 0.3, 1.15);
+  filter: drop-shadow(0 15px 10px #50122b44);
+}
+
+.luq-stack a:nth-child(2) { left: 32%; }
+.luq-stack a:nth-child(3) { left: 11%; }
+.luq-stack a:nth-child(4) { left: 34%; }
+
+.luq-stack a:hover {
+  transform: translateY(-7%) rotate(3deg) scale(1.04);
+  z-index: 4;
+}
+
+.luq-stack img {
+  display: block;
+  width: 100%;
+}
+
+.luq-seal {
+  position: absolute;
+  bottom: 11%;
+  right: 4%;
+  background: var(--ink);
+  color: #ffc46f;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 26%;
+  transform: rotate(12deg);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2vw, 32px);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.05;
+  box-shadow: inset 0 0 0 5px var(--ink), inset 0 0 0 6.5px #ffc46f;
+  padding: 12px;
+}
+
+/* Delivery Steps */
+.luq-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.luq-steps li {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  column-gap: 16px;
+  align-items: start;
+  margin: 20px 0;
+}
+
+.luq-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.luq-steps li b {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  display: block;
+}
+
+.luq-steps li p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  opacity: 0.9;
+}
+
+/* Wrapped Gift Box Preview */
+.luq-wrapped {
+  position: relative;
+  width: 92%;
+  justify-self: center;
+  aspect-ratio: 1.06;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  perspective: 1600px;
+}
+
+.luq-package {
+  position: relative;
+  background:
+    linear-gradient(138deg, #fffcec45, transparent 45%, #8c092738),
+    repeating-linear-gradient(55deg, #ff749d 0 2cqw, #ff80a4 2cqw 4cqw);
+  width: 94%;
+  aspect-ratio: 1.32;
+  border-radius: 4%;
+  border: 1cqw solid #ffadbd;
+  box-shadow:
+    0 1cqw #dc3158,
+    0 2cqw #8a193d,
+    0 8cqw #cf254e,
+    0 9cqw #891736,
+    0 14cqw 6cqw #39172f55;
+  transform: rotateX(20deg) rotateZ(-11deg);
+  display: grid;
+  place-items: center;
+}
+
+.luq-package::before {
+  content: '';
+  position: absolute;
+  top: 24%;
+  width: 102%;
+  height: 12%;
+  background: linear-gradient(#9f1e45, #de526b 19%, #b1274c 46%, #74082f 100%);
+  box-shadow: 0 4px 8px #7b0b3344;
+}
+
+.luq-ribbon {
+  position: absolute;
+  inset: -1% auto -14% 16%;
+  width: 9%;
+  background: linear-gradient(90deg, #9b1740, #7b0b33 40%, #b1234b 92%, #7c132e);
+  box-shadow: 2px 2px 4px #7b0b3388;
+}
+
+.luq-stamp {
+  font-size: 3.1cqw;
+  text-align: center;
+  padding: 3.5% 7.5% 4.5%;
+  border-radius: 50%;
+  background: #fff1d6;
+  color: #941134;
+  box-shadow: 0 0 0 0.65cqw #941134, 0 0 0 1.5cqw #fff1d6;
+  transform: translate(12%, 26%) rotate(-6deg);
+}
+
+.luq-stamp small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 1.9cqw;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.luq-box-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22em;
+  font-family: var(--font-display);
+  font-size: 6cqw;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+}
+
+.luq-box-mark svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.luq-knot {
+  position: absolute;
+  left: 12%;
+  top: 16%;
+  display: grid;
+  place-items: center;
+  font-size: 7.5cqw;
+  line-height: 1;
+  color: #881136;
+  background: linear-gradient(120deg, #f2a840, #fff2a5, #fda341);
+  border: 0.5cqw solid #ffe5ad;
+  width: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px #580e3955;
+}
+
+.luq-gift-card {
+  position: absolute;
+  right: 2%;
+  bottom: 4%;
+  width: 50%;
+  min-height: 31%;
+  padding: 5%;
+  transform: rotate(8deg);
+  box-shadow: 0 12px 22px #661a4236;
+  background: #fff8e7;
+  color: #871038;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 4cqw;
+  font-style: italic;
+  border-radius: 2px;
+}
+
+.luq-gift-card span {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 2.55cqw;
+  line-height: 1.45;
+  margin-top: 6%;
+}
+
+/* Box Builder */
+.luq-builder {
+  grid-template-columns: 40% 54%;
+  gap: 6%;
+}
+
+.luq-mini-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.luq-mini-head h2 {
+  font-size: clamp(46px, 4.4vw, 72px);
+  margin: 0;
+}
+
+.luq-mix-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: transparent;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.luq-mix-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-2px);
+}
+
+.luq-lead {
+  font-size: 14.5px;
+  line-height: 1.65;
+  margin: 8px 0 16px;
+  opacity: 0.9;
+}
+
+.luq-flavor-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.luq-taste-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: 0;
+  text-align: left;
+  padding: 0;
+}
+
+.luq-taste-btn img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  transition: transform 0.2s;
+}
+
+.luq-taste-btn:hover img {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.luq-taste-btn strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.luq-taste-btn small {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.luq-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.luq-stepper button {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1.3px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: background-color 0.18s, color 0.18s;
+}
+
+.luq-stepper button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.luq-stepper output {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 1.8ch;
+  text-align: center;
+}
+
+.luq-gift-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.luq-gift-label input {
+  background: #ffffff58;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.luq-gift-label input:focus {
+  background: #ffffff88;
+  border-color: var(--ink);
+}
+
+.luq-checkout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.luq-checkout small {
+  display: block;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.luq-checkout b {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+/* Gift Box Tray Art */
+.luq-bakery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.luq-box-art {
+  width: 92%;
+  max-width: 540px;
+  container-type: inline-size;
+}
+
+.luq-cover {
+  position: relative;
+  text-align: center;
+  color: #fff2dc;
+  padding: 6.5% 4% 5%;
+  border-radius: 3% 3% 0 0;
+  background:
+    linear-gradient(115deg, #fff8dc45, transparent 39%, #8c0a301f 75%),
+    repeating-linear-gradient(60deg, #ffffff0e 0 4px, transparent 4px 8px),
+    linear-gradient(#c42152, #eb3366 59%, #990d39);
+  box-shadow: inset 0 2px 1px #ffffff85, inset 0 -1.7cqw 2.6cqw #74052655;
+  transform: perspective(1450px) rotateX(8deg);
+  transform-origin: bottom;
+}
+
+.luq-cover .luq-box-mark {
+  font-size: 7.5cqw;
+  text-shadow: 0 0.2cqw 0.3cqw #720d32ad;
+}
+
+.luq-cover small {
+  display: block;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 2.35cqw;
+  margin-top: 1.2%;
+  text-shadow: 0 0.18cqw 0.24cqw #720d32ad;
+}
+
+.luq-liner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3%;
+  padding: 5.5% 5.5% 6.5%;
+  border: 1.1cqw solid #fff2e9;
+  border-radius: 3%;
+  background:
+    linear-gradient(#8644493d, transparent 14%, #ffffff34 92%),
+    repeating-linear-gradient(45deg, #dd8a7212 0 1px, transparent 1px 5px),
+    #ffe7d6;
+  box-shadow:
+    inset 0 1.2cqw 2cqw #6b293955,
+    inset 1.1cqw -0.7cqw 1cqw #ae525729,
+    0 2.5cqw 0 #f95177,
+    0 3.2cqw 0 #9f193e;
+  transform: perspective(1450px) rotateX(14deg);
+  transform-origin: top;
+}
+
+.luq-space,
+.luq-piece {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #c66b78;
+  transition: transform 0.22s ease;
+}
+
+.luq-space {
+  border: 2px dashed #dca196;
+  background: #f6c5b75c;
+}
+
+.luq-space:hover {
+  background: #ffd4cd;
+  transform: scale(0.96);
+}
+
+.luq-piece {
+  border: 0;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background:
+    radial-gradient(closest-side, #6613237d 48%, #92483269 75%, #ffeac326 96%, transparent),
+    repeating-conic-gradient(#ffe5c7 0deg, #fffdfa 2deg, #efc6ad 5deg, #e2ad90 6deg, #fff0d7 8deg);
+  box-shadow:
+    inset 0 0 0 0.21cqw #fff9e6a8,
+    0.28cqw 0.77cqw 1.1cqw #75342c53,
+    0.1cqw 0.3cqw 0.32cqw #954e3238;
+}
+
+.luq-piece img {
+  width: 96%;
+  height: 96%;
+  max-width: none;
+  position: absolute;
+  object-fit: contain;
+  transform: rotate(var(--angle));
+  filter: drop-shadow(0.28cqw 0.68cqw 0.56cqw #51191da6);
+  transition: transform 0.22s ease;
+}
+
+.luq-piece:hover img {
+  transform: translateY(-5%) scale(1.04) rotate(calc(var(--angle) + 8deg));
+}
+
+.luq-piece-remove {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 3%;
+  top: 4%;
+  width: 24%;
+  aspect-ratio: 1;
+  background: #fff8e7;
+  color: #8e1235;
+  border-radius: 50%;
+  box-shadow: 0 3px 4px #87102f30;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.luq-piece:is(:hover, :focus-visible) .luq-piece-remove {
+  opacity: 1;
+}
+
+.luq-piece.drop img {
+  animation: luq-drop 0.52s var(--delay) cubic-bezier(0.21, 0.88, 0.44, 1.28) backwards;
+}
+
+.luq-piece.grab {
+  z-index: 6;
+  pointer-events: none;
+  transition: none;
+}
+
+.luq-piece.grab img {
+  transform: scale(1.12);
+}
+
+.luq-piece.swap {
+  outline: 3px dashed #a20f40;
+  outline-offset: 2px;
+}
+
+.luq-box-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 18px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.luq-box-nav button {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1.25px solid color-mix(in srgb, var(--ink) 50%, transparent);
+  display: grid;
+  place-items: center;
+}
+
+.luq-packhint {
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.82;
+  margin: 22px 0 0;
+  text-align: center;
+}
+
+/* Review / Done */
+.luq-sum-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.luq-sum-line img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.luq-sum-line b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.luq-sum-line.total {
+  padding: 18px 0;
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: 0;
+}
+
+.luq-notice {
+  font-size: 13.5px;
+  font-style: italic;
+  opacity: 0.82;
+  margin: 6px 0 18px;
+}
+
+.luq-review-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+/* Flying thumbnail animation */
+.luq-flying {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px #4c132647);
+}
+
+/* Animations */
+@keyframes luq-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes luq-float {
+  0%, 100% {
+    transform: translateY(-0.8%) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(0.8%) rotate(1deg);
+  }
+}
+
+@keyframes luq-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-48%) scale(0.54) rotate(-20deg);
+  }
+}
+
+@keyframes luq-bg-expand {
+  0% {
+    clip-path: circle(0% at 50% 48%);
+  }
+  100% {
+    clip-path: circle(155% at 50% 48%);
+  }
+}
+
+@keyframes luq-desc-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes luq-title-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 112%, 0) skewY(2.6deg);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewY(0deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .luq-page { width: 91%; }
+  .luq-main { grid-template-columns: 44% 54%; }
+  .luq-builder { grid-template-columns: 45% 51%; gap: 4%; }
+}
+
+@media (max-width: 850px) {
+  .luq-header { flex-wrap: wrap; gap: 12px; padding: 16px 0; }
+  .luq-nav { display: none; }
+  .luq-header.expanded .luq-nav {
+    display: flex;
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+    padding-top: 10px;
+    gap: 28px;
+    animation: luq-enter 0.24s ease-out;
+  }
+  .luq-mobile-btn { display: inline-flex; }
+  .luq-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 0;
+  }
+  .luq-copy, .luq-config { width: 100%; align-self: center; }
+  .luq-eyebrow, .luq-order, .luq-added { justify-content: center; }
+  .luq-title-mask { padding: 0.06em 0.08em 0.14em; }
+  .luq-title { font-size: clamp(56px, 14.5vw, 90px); margin: 0; }
+  .luq-desc { margin-inline: auto; font-size: 14.5px; }
+  .luq-ingredients { margin-inline: auto; }
+  .luq-ingredients-panel { text-align: left; }
+  .luq-gallery { width: 100%; margin: 14px auto 4px; padding-bottom: 48px; }
+  .luq-scene { width: min(86vw, 440px, 44svh); }
+  .luq-order { margin-top: 14px; height: 52px; max-width: 410px; margin-inline: auto; }
+  .luq-buy { flex: 1; }
+  .luq-footer { gap: 12px; padding: 12px 0 26px; }
+  .luq-flavors { gap: 14px; }
+  .luq-flavor-btn { min-width: 0; font-size: 12px; }
+  .luq-flavor-btn img { width: 58px; height: 58px; }
+  .luq-arrow-btn { width: 38px; height: 38px; }
+  .luq-spread, .luq-builder {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: min(100%, 540px);
+    margin: auto;
+  }
+  .luq-spread > * { width: 100%; }
+  .luq-stack, .luq-bakery, .luq-wrapped { order: -1; max-width: 380px; margin: auto; }
+  .luq-seal { font-size: 18px; }
+}
+
+@media (hover: none) {
+  .luq-piece-remove { opacity: 1; }
+}
